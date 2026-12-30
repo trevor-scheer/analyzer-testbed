@@ -5,6 +5,8 @@ export default defineConfig({
   test: {
     globals: true,
     environment: "node",
+    // Each file migrates and writes to the same SQLite test database.
+    fileParallelism: false,
     setupFiles: ["./vitest.setup.ts"],
     include: ["**/__tests__/**/*.test.ts", "**/*.test.ts"],
     coverage: {
