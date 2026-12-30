@@ -98,33 +98,16 @@ const config = [
     },
   },
 
-  // Embedded GraphQL inside JS/TS via the plugin's processor — picks up
-  // `gql\`...\`` tagged templates and reports diagnostics at their original
-  // source position. Don't set `parser` here; the processor extracts before
-  // the host language's default parser runs.
-  //
-  // `no-unused-fragments` is disabled for TS/TSX files because fragments
-  // defined here are exported constants consumed via JS import in other files.
-  // The processor analyses each file in isolation and cannot see cross-file
-  // usage, so the rule produces false positives for every fragment definition
-  // that is only spread in a different source file.
+  // GraphQL rules run on the processor's virtual .graphql files above.
+  // Applying the preset to the host too reports each finding twice.
   {
     files: ["**/*.{ts,tsx,js,jsx,mjs,cjs}"],
-    plugins: {
-      "@graphql-analyzer": graphqlAnalyzer,
-    },
     processor: graphqlAnalyzer.processor,
-    rules: {
-      ...graphqlAnalyzer.configs["flat/operations-recommended"].rules,
-      "@graphql-analyzer/no-unused-fragments": "off",
-    },
   },
-  // Relay-generated and relay-authored GraphQL fragments follow Relay naming
-  // conventions (ComponentName_propName for fragments, OperationNameQuery for
-  // queries) which conflict with the default naming-convention rules. Disable
-  // it for relay-app sources.
+
+  // Relay names fragments after their component and prop (e.g. PokemonCard_pokemon).
   {
-    files: ["examples/relay-app/src/**/*.{ts,tsx}"],
+    files: ["examples/relay-app/src/**/*.{ts,tsx}/*.graphql"],
     rules: {
       "@graphql-analyzer/naming-convention": "off",
     },
@@ -135,7 +118,7 @@ const config = [
   // ESLint runs against the root config (which re-enables no-deprecated), so
   // we suppress it here at the file level to avoid a false-positive CI error.
   {
-    files: ["examples/multi-project/src/shop/**/*.{ts,tsx}"],
+    files: ["examples/multi-project/src/shop/**/*.{ts,tsx}/*.graphql"],
     rules: {
       "@graphql-analyzer/no-deprecated": "off",
     },

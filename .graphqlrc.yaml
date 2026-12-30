@@ -28,6 +28,7 @@ projects:
     documents: "examples/relay-app/src/**/*.{ts,tsx}"
     extensions:
       graphql-analyzer:
+        client: relay
         lint:
           extends: recommended
 

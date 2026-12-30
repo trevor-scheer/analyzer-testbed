@@ -2,7 +2,7 @@ import gql from "graphql-tag";
 
 // Fragment defined in a .tsx island — demonstrates the analyzer seeing
 // embedded GraphQL in both .astro and .tsx files within one project.
-const _pokemonFields = gql`
+export const POKEDEX_GRID_FIELDS = gql`
   fragment PokedexGridFields on Pokemon {
     id
     name

@@ -1,21 +1,20 @@
 ---
 import { client } from "../lib/urql.ts";
-import PokedexGrid from "../components/PokedexGrid.tsx";
+import gql from "graphql-tag";
+import PokedexGrid, { POKEDEX_GRID_FIELDS } from "../components/PokedexGrid.tsx";
 
 // GraphQL query in .astro frontmatter — the analyzer must extract this.
-const POKEMON_LIST = /* GraphQL */ `
+const POKEMON_LIST = gql`
   query PokemonList($first: Int) {
     pokemons(first: $first) {
       edges {
         node {
-          id
-          name
-          pokedexNumber
-          types
+          ...PokedexGridFields
         }
       }
     }
   }
+  ${POKEDEX_GRID_FIELDS}
 `;
 
 // During SSG/SSR, this fetch hits MSW (browser) or the real endpoint (Node).

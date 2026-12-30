@@ -28,7 +28,7 @@ get_target() {
     # Spread of PokemonDetail defined in a separate file — goto-def jumps to it
     goto-def)   echo "apps/web/graphql/operations/PokemonDetail.graphql:4" ;;
     # PokemonCard fragment definition spread in multiple files — find-refs shows all usages
-    find-refs)  echo "apps/web/graphql/fragments/PokemonCard.graphql:2" ;;
+    find-refs)  echo "apps/web/graphql/fragments/PokemonCard.fragment.ts:5" ;;
     # captureRate is deprecated — this field is underlined; hover to see the warning
     diagnostic) echo "apps/web/graphql/fragments/PokemonDetail.graphql:10" ;;
     # Incomplete selection — place cursor inside the braces and press Ctrl+Space
